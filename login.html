@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Connexion / Inscription - KANFOOT KITS</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Roboto', sans-serif; }
+body, html { 
+  height:100%; 
+  background:#007bff; /* bleu très clair */
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.container {
+  background: white;
+  padding: 40px 30px;
+  border-radius:20px;
+  width:380px;
+  max-width: 90%;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  text-align:center;
+  color:#007bff;
+}
+
+h1 {
+  margin-bottom:20px;
+  font-size:2em;
+  color:#007bff;
+}
+
+.tab-switch {
+  display:flex;
+  margin-bottom:30px;
+  border-radius:50px;
+  overflow:hidden;
+  border:1px solid #007bff;
+}
+
+.tab-switch div {
+  flex:1;
+  padding:10px 0;
+  cursor:pointer;
+  transition: all 0.3s;
+  color:#007bff;
+  font-weight:bold;
+  background:white;
+}
+
+.tab-switch .active {
+  background: #007bff;
+  color:white;
+}
+
+.input-group {
+  position: relative;
+  margin-bottom:20px;
+}
+
+.input-group input {
+  width:100%;
+  padding:12px 45px 12px 15px;
+  border-radius:50px;
+  border:1px solid #007bff;
+  outline:none;
+  background:white;
+  color:#007bff;
+  font-size:1em;
+}
+
+.input-group input::placeholder {
+  color: #666;
+}
+
+.input-group .eye {
+  position: absolute;
+  top: 50%;
+  right: 15px;
+  transform: translateY(-50%);
+  cursor: pointer;
+  font-size: 18px;
+  color: rgba(0, 123, 255, 0.637);
+  transition: color 0.3s, opacity 0.3s;
+  opacity: 0.5;
+}
+
+.input-group .eye:hover {
+  color: rgba(0, 123, 255, 0.9);
+  opacity: 1;
+}
+
+button {
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:50px;
+  background: #007bff;
+  color:white;
+  font-size:1em;
+  font-weight:bold;
+  cursor:pointer;
+  transition: all 0.3s;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+button:hover {
+  background:#0056b3;
+  transform: translateY(-3px);
+}
+
+footer {
+  margin-top:20px;
+  font-size:0.85em;
+  color: #007bff;
+}
+
+/* Responsive */
+@media (max-width: 480px){
+  .container {
+    padding: 30px 20px;
+    width: 95%;
+  }
+  h1 {
+    font-size:1.6em;
+  }
+  .input-group input {
+    padding:10px 40px 10px 12px;
+  }
+  button {
+    padding:10px;
+    font-size:0.95em;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>KANFOOT KITS</h1>
+  <div class="tab-switch">
+    <div id="tab-login" class="active" onclick="switchTab('login')">Connexion</div>
+    <div id="tab-register" onclick="switchTab('register')">Inscription</div>
+  </div>
+
+  <!-- Form Connexion -->
+  <div id="login-form">
+    <div class="input-group">
+      <input type="text" id="login-username" placeholder="Nom d'utilisateur">
+    </div>
+    <div class="input-group">
+      <input type="password" id="login-password" placeholder="Mot de passe">
+      <span class="eye" onclick="togglePassword('login-password')">&#128065;</span>
+    </div>
+    <button onclick="loginUser()">Se connecter</button>
+  </div>
+
+  <!-- Form Inscription -->
+  <div id="register-form" style="display:none;">
+    <div class="input-group">
+      <input type="text" id="register-username" placeholder="Nom d'utilisateur">
+    </div>
+    <div class="input-group">
+      <input type="password" id="register-password" placeholder="Mot de passe">
+      <span class="eye" onclick="togglePassword('register-password')">&#128065;</span>
+    </div>
+    <div class="input-group">
+      <input type="password" id="register-confirm" placeholder="Confirmer mot de passe">
+      <span class="eye" onclick="togglePassword('register-confirm')">&#128065;</span>
+    </div>
+    <button onclick="registerUser()">S'inscrire</button>
+  </div>
+
+  <footer>&copy; 2025 - KANFOOT KITS</footer>
+</div>
+
+<script>
+// Switch tab
+function switchTab(tab){
+  if(tab==='login'){
+    document.getElementById('login-form').style.display='block';
+    document.getElementById('register-form').style.display='none';
+    document.getElementById('tab-login').classList.add('active');
+    document.getElementById('tab-register').classList.remove('active');
+  } else {
+    document.getElementById('login-form').style.display='none';
+    document.getElementById('register-form').style.display='block';
+    document.getElementById('tab-login').classList.remove('active');
+    document.getElementById('tab-register').classList.add('active');
+  }
+}
+
+// Toggle password
+function togglePassword(id){
+  const input = document.getElementById(id);
+  input.type = input.type === 'password' ? 'text' : 'password';
+}
+
+// Login function
+function loginUser(){
+  const username = document.getElementById('login-username').value.trim();
+  const password = document.getElementById('login-password').value.trim();
+  if(!username || !password){ alert("Remplissez tous les champs !"); return; }
+
+  const users = JSON.parse(localStorage.getItem('users')) || [];
+  const user = users.find(u=>u.username===username && u.password===password);
+  if(user){
+    localStorage.setItem('authenticated','true');
+    localStorage.setItem('username', username);
+    window.location.href = "index.html";
+  } else {
+    alert("Nom d'utilisateur ou mot de passe incorrect !");
+  }
+}
+
+// Register function
+function registerUser(){
+  const username = document.getElementById('register-username').value.trim();
+  const password = document.getElementById('register-password').value.trim();
+  const confirm = document.getElementById('register-confirm').value.trim();
+
+  if(!username || !password || !confirm){ alert("Remplissez tous les champs !"); return; }
+  if(password !== confirm){ alert("Les mots de passe ne correspondent pas !"); return; }
+
+  let users = JSON.parse(localStorage.getItem('users')) || [];
+  if(users.find(u=>u.username===username)){ alert("Nom d'utilisateur déjà utilisé !"); return; }
+
+  users.push({username, password, photo:'images/default_profile.jpg', expenses:0, maillots:[], messages:{}});
+  localStorage.setItem('users', JSON.stringify(users));
+  alert("Inscription réussie ! Vous pouvez maintenant vous connecter.");
+  switchTab('login');
+}
+</script>
+
+</body>
+</html>

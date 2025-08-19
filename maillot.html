@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Nos Maillots - KANFOOT KITS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <script>
+  // Vérification d'authentification
+  if (localStorage.getItem("authenticated") !== "true") {
+    // Si pas connecté, redirection vers login
+    window.location.href = "login.html";
+  }
+</script>
+
+<header>
+    <h1>KANFOOT KITS</h1>
+    <nav>
+        <a href="index.html">ACCUEIL</a>
+        <a href="panier.html">VOTRE PANIER</a>
+        <a href="contact.html">CONTACTEZ-NOUS</a>
+    </nav>
+</header>
+
+<main>
+    <h2>Nos Maillots</h2>
+    <div class="grilles-maillots">
+
+        <!-- PSG -->
+        <div class="MAILLOTS">
+            <img src="images/PSG1.jpg" alt="PSG DOMICILE" />
+            <p>Prix: 7.000 FCFA</p>
+            <button onclick="ajouterAuPanier('PSG DOMICILE', 7000)">Ajouter au panier</button>
+        </div>
+        <div class="MAILLOTS">
+            <img src="images/PSG2.jpg" alt="PSG EXTERIEUR" />
+            <p>Prix: 5.000 FCFA</p>
+            <button onclick="ajouterAuPanier('PSG EXTERIEUR', 5000)">Ajouter au panier</button>
+        </div>
+        <div class="MAILLOTS">
+            <img src="images/PSG3.jpg" alt="PSG THIRD" />
+            <p>Prix: 9.000 FCFA</p>
+            <button onclick="ajouterAuPanier('PSG THIRD', 9000)">Ajouter au panier</button>
+        </div>
+
+        <!-- MARSEILLE -->
+        <div class="MAILLOTS">
+            <img src="images/OM1.jpg" alt="MARSEILLE DOMICILE" />
+            <p>Prix: 6.000 FCFA</p>
+            <button onclick="ajouterAuPanier('MARSEILLE DOMICILE', 6000)">Ajouter au panier</button>
+        </div>
+        <div class="MAILLOTS">
+            <img src="images/OM2.jpg" alt="MARSEILLE EXTERIEUR" />
+            <p>Prix: 6.000 FCFA</p>
+            <button onclick="ajouterAuPanier('MARSEILLE EXTERIEUR', 6000)">Ajouter au panier</button>
+        </div>
+
+        <div class="MAILLOTS">
+            <img src="images/ASM1.jpg" alt="MONACO DOMICILE" />
+            <p>Prix: 7.000 FCFA</p>
+            <button onclick="ajouterAuPanier('MONACO DOMICILE', 7000)">Ajouter au panier</button>
+        </div>
+        <div class="MAILLOTS">
+            <img src="images/ASM2.jpg" alt="MONACO EXTERIEUR" />
+            <p>Prix: 7.000 FCFA</p>
+            <button onclick="ajouterAuPanier('MONACO EXTERIEUR', 7000)">Ajouter au panier</button>
+        </div>
+
+        <!-- REAL -->
+        <div class="MAILLOTS">
+            <img src="images/REAL1.jpg" alt="REAL DOMICILE" />
+            <p>Prix: 8.000 FCFA</p>
+            <button onclick="ajouterAuPanier('REAL DOMICILE', 8000)">Ajouter au panier</button>
+        </div>
+        <div class="MAILLOTS">
+            <img src="images/REAL2.jpg" alt="REAL EXTERIEUR" />
+            <p>Prix: 8.000 FCFA</p>
+            <button onclick="ajouterAuPanier('REAL EXTERIEUR', 8000)">Ajouter au panier</button>
+        </div>
+            <div class="MAILLOTS">
+            <img src="images/REAL3.jpg" alt="REAL THIRD" />
+            <p>Prix: 10.000 FCFA</p>
+            <button onclick="ajouterAuPanier('REAL THIRD', 10000)">Ajouter au panier</button>
+        </div>
+
+        <!-- BARCELONA -->
+        <div class="MAILLOTS">
+            <img src="images/BAR1.jpg" alt="BARCELONA DOMICILE" />
+            <p>Prix: 8.000 FCFA</p>
+            <button onclick="ajouterAuPanier('BARCELONA DOMICILE', 8000)">Ajouter au panier</button>
+        </div>
+        <div class="MAILLOTS">
+            <img src="images/BAR2.jpg" alt="BARCELONA EXTERIEUR" />
+            <p>Prix: 8.000 FCFA</p>
+            <button onclick="ajouterAuPanier('BARCELONA EXTERIEUR', 8000)">Ajouter au panier</button>
+        </div>
+
+        <!-- ATLETICO -->
+        <div class="MAILLOTS">
+            <img src="images/ATL1.jpg" alt="ATLETICO DOMICILE" />
+            <p>Prix: 7.000 FCFA</p>
+            <button onclick="ajouterAuPanier('ATLETICO DOMICILE', 7000)">Ajouter au panier</button>
+        </div>
+        <div class="MAILLOTS">
+            <img src="images/ATL2.jpg" alt="ATLETICO EXTERIEUR" />
+            <p>Prix: 7.000 FCFA</p>
+            <button onclick="ajouterAuPanier('ATLETICO EXTERIEUR', 7000)">Ajouter au panier</button>
+        </div>
+         <!-- BAYERN -->
+        <div class="MAILLOTS">
+            <img src="images/BAY1.jpg" alt="BAYERN DOMICILE" />
+            <p>Prix: 7.000 FCFA</p>
+            <button onclick="ajouterAuPanier('BAYERN DOMICILE', 7000)">Ajouter au panier</button>
+        </div>
+        <div class="MAILLOTS">
+            <img src="images/BAY2.jpg" alt="BAYERN EXTERIEUR" />
+            <p>Prix: 7.000 FCFA</p>
+            <button onclick="ajouterAuPanier('BAYERN EXTERIEUR', 7000)">Ajouter au panier</button>
+        </div>
+            <div class="MAILLOTS">
+            <img src="images/BAY3.jpg" alt="BAYERN THIRD" />
+            <p>Prix: 8.000 FCFA</p>
+            <button onclick="ajouterAuPanier('BAYERN THIRD', 8000)">Ajouter au panier</button>
+        </div>
+
+        <!-- DORTMUND -->
+        <div class="MAILLOTS">
+            <img src="images/DOR1.jpg" alt="DORTMUND DOMICILE" />
+            <p>Prix: 7.000 FCFA</p>
+            <button onclick="ajouterAuPanier('DORTMUND DOMICILE', 7000)">Ajouter au panier</button>
+        </div>
+        <div class="MAILLOTS">
+            <img src="images/DOR2.jpg" alt="DORTMUND EXTERIEUR" />
+            <p>Prix: 8.000 FCFA</p>
+            <button onclick="ajouterAuPanier('DORTMUND EXTERIEUR', 8000)">Ajouter au panier</button>
+        </div>
+            <div class="MAILLOTS">
+            <img src="images/DOR3.jpg" alt="DORTMUND THIRD" />
+            <p>Prix: 7.000 FCFA</p>
+            <button onclick="ajouterAuPanier('DORTMUND THIRD', 7000)">Ajouter au panier</button>
+        </div>
+
+              <div class="MAILLOTS">
+            <img src="images/LEV2.jpg" alt="LEVERKUSEN DOMICILE" />
+            <p>Prix: 6.000 FCFA</p>
+            <button onclick="ajouterAuPanier('LEVERKUSEN DOMICILE', 6000)">Ajouter au panier</button>
+        </div>
+        <div class="MAILLOTS">
+            <img src="images/LEV1.jpg" alt="LEVERKUSEN EXTERIEUR" />
+            <p>Prix: 6.000 FCFA</p>
+            <button onclick="ajouterAuPanier('LEVERKUSEN EXTERIEUR', 6000)">Ajouter au panier</button>
+        </div>
+        <div class="MAILLOTS">
+            <img src="images/LEI1.jpg" alt="LEIPZIG DOMICILE" />
+            <p>Prix: 7.000 FCFA</p>
+            <button onclick="ajouterAuPanier('LEIPZIG DOMICILE', 7000)">Ajouter au panier</button>
+        </div>
+        <div class="MAILLOTS">
+            <img src="images/LEI2.jpg" alt="LEIPZIG EXTERIEUR" />
+            <p>Prix: 7.000 FCFA</p>
+            <button onclick="ajouterAuPanier('LEIPZIG EXTERIEUR', 7000)">Ajouter au panier</button>
+        </div>
+
+        <!-- LIVERPOOL -->
+        <div class="MAILLOTS">
+            <img src="images/LIV1.jpg" alt="LIVERPOOL DOMICILE" />
+            <p>Prix: 8.000 FCFA</p>
+            <button onclick="ajouterAuPanier('LIVERPOOL DOMICILE', 8000)">Ajouter au panier</button>
+        </div>
+        <div class="MAILLOTS">
+            <img src="images/LIV2.jpg" alt="LIVERPOOL EXTERIEUR" />
+            <p>Prix: 8.000 FCFA</p>
+            <button onclick="ajouterAuPanier('LIVERPOOL EXTERIEUR', 8000)">Ajouter au panier</button>
+        </div>
+            <div class="MAILLOTS">
+            <img src="images/LIV3.jpg" alt="LIVERPOOL THIRD" />
+            <p>Prix: 9.000 FCFA</p>
+            <button onclick="ajouterAuPanier('LIVERPOOL THIRD', 9000)">Ajouter au panier</button>
+        </div>
+
+        <!-- MAN. CITY -->
+        <div class="MAILLOTS">
+            <img src="images/CIT1.jpg" alt="MAN. CITY DOMICILE" />
+            <p>Prix: 7.000 FCFA</p>
+            <button onclick="ajouterAuPanier('MAN. CITY DOMICILE', 7000)">Ajouter au panier</button>
+        </div>
+        <div class="MAILLOTS">
+            <img src="images/CIT2.jpg" alt="MAN. CITY EXTERIEUR" />
+            <p>Prix: 7.000 FCFA</p>
+            <button onclick="ajouterAuPanier('MAN. CITY EXTERIEUR', 7000)">Ajouter au panier</button>
+        </div>
+        <div class="MAILLOTS">
+            <img src="images/CIT3.jpg" alt="MAN. CITY THIRD" />
+            <p>Prix: 9.000 FCFA</p>
+            <button onclick="ajouterAuPanier('MAN. CITY THIRD',9000)">Ajouter au panier</button>
+        </div>
+
+        <div class="MAILLOTS">
+            <img src="images/UNI1.jpg" alt="MAN. UNITED DOMICILE" />
+            <p>Prix: 7.000 FCFA</p>
+            <button onclick="ajouterAuPanier('MAN. UNITED DOMICILE', 7000)">Ajouter au panier</button>
+        </div>
+
+        <!-- MAN. UNITED EXTERIEUR -->
+        <div class="MAILLOTS">
+            <img src="images/UNI2.jpg" alt="MAN. UNITED EXTERIEUR" />
+            <p>Prix: 8.000 FCFA</p>
+            <button onclick="ajouterAuPanier('MAN. UNITED EXTERIEUR', 8000)">Ajouter au panier</button>
+        </div>
+            <div class="MAILLOTS">
+            <img src="images/UNI3.jpg" alt="MAN. UNITED THIRD" />
+            <p>Prix: 7.000 FCFA</p>
+            <button onclick="ajouterAuPanier('MAN. UNITED THIRD', 7000)">Ajouter au panier</button>
+        </div>
+
+        <!-- CHELSEA -->
+        <div class="MAILLOTS">
+            <img src="images/CHE1.jpg" alt="CHELSEA DOMICILE" />
+            <p>Prix: 7.000 FCFA</p>
+            <button onclick="ajouterAuPanier('CHELSEA DOMICILE', 7000)">Ajouter au panier</button>
+        </div>
+        <div class="MAILLOTS">
+            <img src="images/CHE2.jpg" alt="CHELSEA EXTERIEUR" />
+            <p>Prix: 8.000 FCFA</p>
+            <button onclick="ajouterAuPanier('CHELSEA EXTERIEUR', 8000)">Ajouter au panier</button>
+        </div>
+            <div class="MAILLOTS">
+            <img src="images/CHE3.jpg" alt="CHELSEA THIRD" />
+            <p>Prix: 8.000 FCFA</p>
+            <button onclick="ajouterAuPanier('CHELSEA THIRD', 8000)">Ajouter au panier</button>
+        </div>
+
+        <!-- ARSENAL -->
+        <div class="MAILLOTS">
+            <img src="images/ARS1.jpg" alt="ARSENAL DOMICILE" />
+            <p>Prix: 7.000 FCFA</p>
+            <button onclick="ajouterAuPanier('ARSENAL DOMICILE', 7000)">Ajouter au panier</button>
+        </div>
+        <div class="MAILLOTS">
+            <img src="images/ARS2.jpg" alt="ARSENAL EXTERIEUR" />
+            <p>Prix: 7.000 FCFA</p>
+            <button onclick="ajouterAuPanier('ARSENAL EXTERIEUR', 7000)">Ajouter au panier</button>
+        </div>
+            <div class="MAILLOTS">
+            <img src="images/ARS3.jpg" alt="ARSENAL THIRD" />
+            <p>Prix: 7.000 FCFA</p>
+            <button onclick="ajouterAuPanier('ARSENAL THIRD', 7000)">Ajouter au panier</button>
+        </div>
+
+        <!-- SPURS -->
+        <div class="MAILLOTS">
+            <img src="images/TOT1.jpg" alt="SPURS DOMICILE" />
+            <p>Prix: 6.000 FCFA</p>
+            <button onclick="ajouterAuPanier('SPURS DOMICILE', 6000)">Ajouter au panier</button>
+        </div>
+        <div class="MAILLOTS">
+            <img src="images/TOT2.jpg" alt="SPURS EXTERIEUR" />
+            <p>Prix: 8.000 FCFA</p>
+            <button onclick="ajouterAuPanier('SPURS EXTERIEUR', 8000)">Ajouter au panier</button>
+        </div>
+            <div class="MAILLOTS">
+            <img src="images/TOT3.jpg" alt="SPURS THIRD" />
+            <p>Prix: 7.000 FCFA</p>
+            <button onclick="ajouterAuPanier('SPURS THIRD', 7000)">Ajouter au panier</button>
+        </div>
+        <!-- NEWCASTLE -->
+        <div class="MAILLOTS">
+            <img src="images/NEW1.jpg" alt="NEWCASTLE DOMICILE" />
+            <p>Prix: 6.000 FCFA</p>
+            <button onclick="ajouterAuPanier('NEWCASTLE DOMICILE', 6000)">Ajouter au panier</button>
+        </div>
+        <div class="MAILLOTS">
+            <img src="images/NEW2.jpg" alt="NEWCASTLE EXTERIEUR" />
+            <p>Prix: 6.000 FCFA</p>
+            <button onclick="ajouterAuPanier('NEWCASTLE EXTERIEUR', 6000)">Ajouter au panier</button>
+        </div>
+
+        <!-- INTER -->
+        <div class="MAILLOTS">
+            <img src="images/INT1.jpg" alt="INTER DOMICILE" />
+            <p>Prix: 8.000 FCFA</p>
+            <button onclick="ajouterAuPanier('INTER DOMICILE', 8000)">Ajouter au panier</button>
+        </div>
+        <div class="MAILLOTS">
+            <img src="images/INT2.jpg" alt="INTER EXTERIEUR" />
+            <p>Prix: 7.000 FCFA</p>
+            <button onclick="ajouterAuPanier('INTER EXTERIEUR', 7000)">Ajouter au panier</button>
+        </div>
+            <div class="MAILLOTS">
+            <img src="images/INT3.jpg" alt="INTER THIRD" />
+            <p>Prix: 7.000 FCFA</p>
+            <button onclick="ajouterAuPanier('INTER THIRD', 7000)">Ajouter au panier</button>
+        </div>
+
+        <!-- MILAN -->
+        <div class="MAILLOTS">
+            <img src="images/ACM1.jpg" alt="MILAN DOMICILE" />
+            <p>Prix: 6.000 FCFA</p>
+            <button onclick="ajouterAuPanier('MILAN DOMICILE', 6000)">Ajouter au panier</button>
+        </div>
+        <div class="MAILLOTS">
+            <img src="images/ACM2.jpg" alt="MILAN EXTERIEUR" />
+            <p>Prix: 6.000 FCFA</p>
+            <button onclick="ajouterAuPanier('MILAN EXTERIEUR', 6000)">Ajouter au panier</button>
+        </div>
+            <div class="MAILLOTS">
+            <img src="images/ACM3.jpg" alt="MILAN THIRD" />
+            <p>Prix: 6.000 FCFA</p>
+            <button onclick="ajouterAuPanier('MILAN THIRD', 6000)">Ajouter au panier</button>
+        </div>
+
+        <!-- JUVE -->
+        <div class="MAILLOTS">
+            <img src="images/JUV1.jpg" alt="JUVE DOMICILE" />
+            <p>Prix: 7.000 FCFA</p>
+            <button onclick="ajouterAuPanier('JUVE DOMICILE', 7000)">Ajouter au panier</button>
+        </div>
+        <div class="MAILLOTS">
+            <img src="images/JUV2.jpg" alt="JUVE EXTERIEUR" />
+            <p>Prix: 6.000 FCFA</p>
+            <button onclick="ajouterAuPanier('JUVE EXTERIEUR', 6000)">Ajouter au panier</button>
+        </div>
+            <div class="MAILLOTS">
+            <img src="images/JUV3.jpg" alt="JUVE THIRD" />
+            <p>Prix: 7.000 FCFA</p>
+            <button onclick="ajouterAuPanier('JUVE THIRD', 7000)">Ajouter au panier</button>
+        </div>
+
+        <!-- NAPLES -->
+        <div class="MAILLOTS">
+            <img src="images/NAP1.jpg" alt="NAPLES DOMICILE" />
+            <p>Prix: 6.000 FCFA</p>
+            <button onclick="ajouterAuPanier('NAPLES DOMICILE', 6000)">Ajouter au panier</button>
+        </div>
+        <div class="MAILLOTS">
+            <img src="images/NAP2.jpg" alt="NAPLES EXTERIEUR" />
+            <p>Prix: 6.000 FCFA</p>
+            <button onclick="ajouterAuPanier('NAPLES EXTERIEUR', 6000)">Ajouter au panier</button>
+        </div>
+            <div class="MAILLOTS">
+            <img src="images/NAP3.jpg" alt="NAPLES THIRD" />
+            <p>Prix: 6.000 FCFA</p>
+            <button onclick="ajouterAuPanier('NAPLES THIRD', 6000)">Ajouter au panier</button>
+        </div>
+
+        <div class="MAILLOTS">
+            <img src="images/AJA1.jpg" alt="AJAX DOMICILE" />
+            <p>Prix: 7.000 FCFA</p>
+            <button onclick="ajouterAuPanier('NAPLES THIRD', 7000)">Ajouter au panier</button>
+        </div> 
+            <div class="MAILLOTS">
+            <img src="images/AJA2.jpg" alt="AJAX EXTERIEUR" />
+            <p>Prix: 6.000 FCFA</p>
+            <button onclick="ajouterAuPanier('AJAX EXTERIEUR', 6000)">Ajouter au panier</button>
+        </div>
+
+        <div class="MAILLOTS">
+            <img src="images/FCP1.jpg" alt="PORTO THIRD" />
+            <p>Prix: 6.000 FCFA</p>
+            <button onclick="ajouterAuPanier('PORTO DOMICILE', 6000)">Ajouter au panier</button>
+        </div>
+            <div class="MAILLOTS">
+            <img src="images/FCP2.jpg" alt="PORTO EXTERIEUR" />
+            <p>Prix: 6.000 FCFA</p>
+            <button onclick="ajouterAuPanier('PORTO EXTERIEUR', 6000)">Ajouter au panier</button>
+        </div>
+
+        <div class="MAILLOTS">
+            <img src="images/MIA1.jpg" alt="MIAMI DOMICILE" />
+            <p>Prix: 8.000 FCFA</p>
+            <button onclick="ajouterAuPanier('MIAMI', 8000)">Ajouter au panier</button>
+        </div>
+            <div class="MAILLOTS">
+            <img src="images/MIA2.jpg" alt="MIAMI EXTERIEUR" />
+            <p>Prix: 8.000 FCFA</p>
+            <button onclick="ajouterAuPanier('MIAMI EXTERIEUR', 8000)">Ajouter au panier</button>
+        </div>
+
+        <div class="MAILLOTS">
+            <img src="images/MIA3.jpg" alt="MIAMI THIRD" />
+            <p>Prix: 9.000 FCFA</p>
+            <button onclick="ajouterAuPanier('MIAMI THIRD', 9000)">Ajouter au panier</button>
+        </div>
+
+        <div class="MAILLOTS">
+            <img src="images/NAS2.jpg" alt="AL NASSR DOMICILE" />
+            <p>Prix: 7.000 FCFA</p>
+            <button onclick="ajouterAuPanier('AL NASSR', 7000)">Ajouter au panier</button>
+        </div>
+            <div class="MAILLOTS">
+            <img src="images/NAS1.jpg" alt="AL NASSR EXTERIEUR" />
+            <p>Prix: 8.000 FCFA</p>
+            <button onclick="ajouterAuPanier('AL NASSR EXTERIEUR', 8000)">Ajouter au panier</button>
+        </div>
+
+        <div class="MAILLOTS">
+            <img src="images/HIL1.jpg" alt="AL HILAL DOMICILE" />
+            <p>Prix: 6.000 FCFA</p>
+            <button onclick="ajouterAuPanier('AL HILAL DOMICILE', 6000)">Ajouter au panier</button>
+        </div>
+        <div class="MAILLOTS">
+            <img src="images/HIL2.jpg" alt="AL HILAL EXTERIEUR" />
+            <p>Prix: 6.000 FCFA</p>
+            <button onclick="ajouterAuPanier('AL HILAL EXTERIEUR', 6000)">Ajouter au panier</button>
+        </div>
+        <div class="MAILLOTS">
+            <img src="images/SAN1.jpg" alt="SANTOS DOMICILE" />
+            <p>Prix: 8.000 FCFA</p>
+            <button onclick="ajouterAuPanier('SANTOS DOMICILE', 8000)">Ajouter au panier</button>
+        </div>
+        <div class="MAILLOTS">
+            <img src="images/SAN2.jpg" alt="SANTOS EXTERIEUR" />
+            <p>Prix: 8.000 FCFA</p>
+            <button onclick="ajouterAuPanier('SANTOS EXTERIEUR', 8000)">Ajouter au panier</button>
+        </div>
+
+        <!-- MALI -->
+        <div class="MAILLOTS">
+            <img src="images/MAL1.jpg" alt="MALI DOMICILE" />
+            <p>Prix: 10.000 FCFA</p>
+            <button onclick="ajouterAuPanier('MALI DOMICILE', 10000)">Ajouter au panier</button>
+        </div>
+        <div class="MAILLOTS">
+            <img src="images/MAL2.jpg" alt="MALI EXTERIEUR" />
+            <p>Prix: 10.000 FCFA</p>
+            <button onclick="ajouterAuPanier('MALI EXTERIEUR', 10000)">Ajouter au panier</button>
+        </div>
+
+        <!-- SENEGAL -->
+        <div class="MAILLOTS">
+            <img src="images/SEN1.jpg" alt="SENEGAL DOMICILE" />
+            <p>Prix: 7.000 FCFA</p>
+            <button onclick="ajouterAuPanier('SENEGAL DOMICILE', 7000)">Ajouter au panier</button>
+        </div>
+        <div class="MAILLOTS">
+            <img src="images/SEN2.jpg" alt="SENEGAL EXTERIEUR" />
+            <p>Prix: 7.000 FCFA</p>
+            <button onclick="ajouterAuPanier('SENEGAL EXTERIEUR', 7000)">Ajouter au panier</button>
+        </div>
+
+        <!-- COTE D'IVOIRE -->
+        <div class="MAILLOTS">
+            <img src="images/CIV1.jpg" alt="COTE D'IVOIRE DOMICILE" />
+            <p>Prix: 8.000 FCFA</p>
+            <button onclick="ajouterAuPanier('COTE D\'IVOIRE DOMICILE', 8000)">Ajouter au panier</button>
+        </div>
+        <div class="MAILLOTS">
+            <img src="images/CIV2.jpg" alt="COTE D'IVOIRE EXTERIEUR" />
+            <p>Prix: 7.000 FCFA</p>
+            <button onclick="ajouterAuPanier('COTE D\'IVOIRE EXTERIEUR', 7000)">Ajouter au panier</button>
+        </div>
+
+        <!-- NIGERIA -->
+        <div class="MAILLOTS">
+            <img src="images/NIG1.jpg" alt="NIGERIA DOMICILE" />
+            <p>Prix: 8.000 FCFA</p>
+            <button onclick="ajouterAuPanier('NIGERIA DOMICILE', 8000)">Ajouter au panier</button>
+        </div>
+        <div class="MAILLOTS">
+            <img src="images/NIG2.jpg" alt="NIGERIA EXTERIEUR" />
+            <p>Prix: 7.000 FCFA</p>
+            <button onclick="ajouterAuPanier('NIGERIA EXTERIEUR', 7000)">Ajouter au panier</button>
+        </div>
+        <!-- BURKINA -->
+        <div class="MAILLOTS">
+            <img src="images/BUR1.jpg" alt="BURKINA DOMICILE" />
+            <p>Prix: 6.000 FCFA</p>
+            <button onclick="ajouterAuPanier('BURKINA DOMICILE', 6000)">Ajouter au panier</button>
+        </div>
+        <div class="MAILLOTS">
+            <img src="images/BUR2.jpg" alt="BURKINA EXTERIEUR" />
+            <p>Prix: 6.000 FCFA</p>
+            <button onclick="ajouterAuPanier('BURKINA EXTERIEUR', 6000)">Ajouter au panier</button>
+        </div>
+        <!-- MAROC -->
+        <div class="MAILLOTS">
+            <img src="images/MAR1.jpg" alt="MAROC DOMICILE" />
+            <p>Prix: 8.000 FCFA</p>
+            <button onclick="ajouterAuPanier('MAROC DOMICILE', 8000)">Ajouter au panier</button>
+        </div>
+        <div class="MAILLOTS">
+            <img src="images/MAR2.jpg" alt="MAROC EXTERIEUR" />
+            <p>Prix: 7.000 FCFA</p>
+            <button onclick="ajouterAuPanier('MAROC EXTERIEUR', 7000)">Ajouter au panier</button>
+        </div>
+
+        <!-- FRANCE -->
+        <div class="MAILLOTS">
+            <img src="images/FRA.jpg" alt="FRANCE" />
+            <p>Prix: 10.000 FCFA</p>
+            <button onclick="ajouterAuPanier('FRANCE', 11000)">Ajouter au panier</button>
+        </div>
+        <div class="MAILLOTS">
+            <img src="images/FRA2.jpg" alt="FRANCE EXTERIEUR" />
+            <p>Prix: 10.000 FCFA</p>
+            <button onclick="ajouterAuPanier('FRANCE EXTERIEUR', 10000)">Ajouter au panier</button>
+        </div>
+
+
+        <!-- ANGLETERRE -->
+        <div class="MAILLOTS">
+            <img src="images/ANG.jpg" alt="ANGLETERRE" />
+            <p>Prix: 10.000 FCFA</p>
+            <button onclick="ajouterAuPanier('ANGLETERRE', 10000)">Ajouter au panier</button>
+        </div>
+        <div class="MAILLOTS">
+            <img src="images/ANG2.jpg" alt="ANGLETERRE EXTERIEUR" />
+            <p>Prix: 10.000 FCFA</p>
+            <button onclick="ajouterAuPanier('ANGLETERRE EXTERIEUR', 10000)">Ajouter au panier</button>
+        </div>
+
+        <!-- ALLEMAGNE -->
+        <div class="MAILLOTS">
+            <img src="images/ALL.jpg" alt="ALLEMAGNE" />
+            <p>Prix: 10.000 FCFA</p>
+            <button onclick="ajouterAuPanier('ALLEMAGNE', 10000)">Ajouter au panier</button>
+        </div>
+        <div class="MAILLOTS">
+            <img src="images/ALL2.jpg" alt="ALLEMAGNE EXTERIEUR" />
+            <p>Prix: 10.000 FCFA</p>
+            <button onclick="ajouterAuPanier('ALLEMAGNE EXTERIEUR', 10000)">Ajouter au panier</button>
+        </div>
+
+        <!-- ITALIE -->
+        <div class="MAILLOTS">
+            <img src="images/ITA.jpg" alt="ITALIE" />
+            <p>Prix: 9.000 FCFA</p>
+            <button onclick="ajouterAuPanier('ITALIE', 9000)">Ajouter au panier</button>
+        </div>
+        <div class="MAILLOTS">
+            <img src="images/ITA2.jpg" alt="ITALIE EXTERIEUR" />
+            <p>Prix: 9.000 FCFA</p>
+            <button onclick="ajouterAuPanier('ITALIE EXTERIEUR', 9000)">Ajouter au panier</button>
+        </div>
+
+        <!-- ESPAGNE -->
+        <div class="MAILLOTS">
+            <img src="images/ESP.jpg" alt="ESPAGNE" />
+            <p>Prix: 10.000 FCFA</p>
+            <button onclick="ajouterAuPanier('ESPAGNE', 10000)">Ajouter au panier</button>
+        </div>
+        <div class="MAILLOTS">
+            <img src="images/ESP2.jpg" alt="ESPAGNE EXTERIEUR" />
+            <p>Prix: 10.000 FCFA</p>
+            <button onclick="ajouterAuPanier('ESPAGNE EXTERIEUR', 10000)">Ajouter au panier</button>
+        </div>
+
+        <!-- PORTUGAL -->
+        <div class="MAILLOTS">
+            <img src="images/POR.jpg" alt="PORTUGAL" />
+            <p>Prix: 10.000 FCFA</p>
+            <button onclick="ajouterAuPanier('PORTUGAL', 10000)">Ajouter au panier</button>
+        </div>
+        <div class="MAILLOTS">
+            <img src="images/POR2.jpg" alt="PORTUGAL EXTERIEUR" />
+            <p>Prix: 10.000 FCFA</p>
+            <button onclick="ajouterAuPanier('PORTUGAL EXTERIEUR', 10000)">Ajouter au panier</button>
+        </div>
+        <!-- BELGIQUE -->
+        <div class="MAILLOTS">
+            <img src="images/BEL1.jpg" alt="BELGIQUE" />
+            <p>Prix: 8.000 FCFA</p>
+            <button onclick="ajouterAuPanier('BELGIQUE', 8000)">Ajouter au panier</button>
+        </div>
+        <div class="MAILLOTS">
+            <img src="images/BEL2.jpg" alt="BELGIQUE EXTERIEUR" />
+            <p>Prix: 8.000 FCFA</p>
+            <button onclick="ajouterAuPanier('BELGIQUE EXTERIEUR', 8000)">Ajouter au panier</button>
+        </div>
+
+        <!-- BRESIL -->
+        <div class="MAILLOTS">
+            <img src="images/BRE.jpg" alt="BRESIL" />
+            <p>Prix: 10.000 FCFA</p>
+            <button onclick="ajouterAuPanier('BRESIL', 10000)">Ajouter au panier</button>
+        </div>
+        <div class="MAILLOTS">
+            <img src="images/BRE2.jpg" alt="BRESIL EXTERIEUR" />
+            <p>Prix: 10.000 FCFA</p>
+            <button onclick="ajouterAuPanier('BRESIL EXTERIEUR', 10000)">Ajouter au panier</button>
+        </div>
+
+        <!-- ARGENTINE -->
+        <div class="MAILLOTS">
+            <img src="images/ARG.jpg" alt="ARGENTINE" />
+            <p>Prix: 11.000 FCFA</p>
+            <button onclick="ajouterAuPanier('ARGENTINE', 11000)">Ajouter au panier</button>
+        </div>
+        <div class="MAILLOTS">
+            <img src="images/ARG2.jpg" alt="ARGENTINE EXTERIEUR" />
+            <p>Prix: 10.000 FCFA</p>
+            <button onclick="ajouterAuPanier('ARGENTINE EXTERIEUR', 10000)">Ajouter au panier</button>
+        </div>
+
+    </div>
+</main>
+
+<footer>
+    <p>&copy; 2025 - KANFOOT KITS</p>
+</footer>
+
+<script>
+function ajouterAuPanier(nom, prix) {
+    let panier = JSON.parse(localStorage.getItem("panier")) || [];
+    panier.push({ nom, prix });
+    localStorage.setItem("panier", JSON.stringify(panier));
+    alert(`${nom} a été ajouté au panier !`);
+}
+</script>
+</body>
+</html>
+
+

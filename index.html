@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accueil - KANFOOT KITS</title>
+  <style>
+    /* GLOBAL */
+    * { margin:0; padding:0; box-sizing:border-box; font-family: 'Segoe UI', sans-serif; }
+
+    body { 
+      background-color: #f4f9ff; 
+      color: #111; 
+      line-height: 1.6; 
+      margin: 0; 
+    }
+
+    button {
+      background-color: #0057b7;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s ease, transform 0.2s;
+      margin: 10px 0;
+    }
+    button:hover {
+      background-color: #003f88;
+      transform: translateY(-2px);
+    }
+
+    /* HEADER */
+    header {
+      background: linear-gradient(to right, #0057b7, #003f88);
+      color: white;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    header h1 { font-size: 2rem; margin-bottom: 10px; }
+    nav { margin-top: 10px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 8px 14px;
+      border: 2px solid white;
+      border-radius: 5px;
+      transition: background 0.3s ease;
+      white-space: nowrap;
+    }
+    nav a:hover { background-color: white; color: #003f88; }
+
+    /* MAIN */
+    main {
+      padding: 20px;
+      text-align: center;
+      max-width: 1000px;
+      margin: auto;
+    }
+    main h2, main h1 { font-size: 1.8rem; margin-bottom: 20px; color: #003f88; }
+    main p { font-size: 1rem; margin-bottom: 20px; padding: 0 10px; }
+
+    /* FOOTER */
+    footer {
+      background-color: #003f88;
+      color: white;
+      text-align: center;
+      padding: 15px 10px;
+      margin-top: 40px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      header h1 { font-size: 1.6rem; }
+      nav a { padding: 6px 10px; font-size: 0.9rem; }
+      main h2, main h1 { font-size: 1.5rem; }
+      main p { font-size: 0.95rem; }
+    }
+
+    @media (max-width: 480px) {
+      header h1 { font-size: 1.4rem; }
+      nav { gap: 6px; }
+      nav a { padding: 5px 8px; font-size: 0.85rem; }
+      main h2, main h1 { font-size: 1.3rem; }
+      main p { font-size: 0.9rem; }
+      button { padding: 6px 10px; font-size: 0.9rem; width: 90%; }
+    }
+  </style>
+</head>
+<body>
+  <script>
+    // Vérification d'authentification
+    if (localStorage.getItem("authenticated") !== "true") {
+      window.location.href = "login.html";
+    }
+
+    function logout() {
+      localStorage.removeItem("authenticated");
+      window.location.href = "login.html";
+    }
+  </script>
+
+  <header>
+    <h1>KANFOOT KITS</h1>
+    <nav>
+      <a href="maillot.html">NOS MAILLOTS</a>
+      <a href="panier.html">VOTRE PANIER</a>
+      <a href="contact.html">CONTACTEZ-NOUS</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Bienvenue sur KANFOOT KITS</h2>
+      <p>La boutique de référence pour les fans de football. Choisissez votre maillot préféré et ajoutez-le au panier !</p>
+      <button onclick="logout()">Déconnexion</button>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 - KANFOOT KITS</p>
+  </footer>
+</body>
+</html>

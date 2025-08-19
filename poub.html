@@ -1,0 +1,496 @@
+function renderMessages(){
+  chatMessages.innerHTML='';
+  if(!currentUser.messages[currentChatUser]) currentUser.messages[currentChatUser]=[];
+  const messages = currentUser.messages[currentChatUser];
+  messages.forEach(m=>{
+    const div = document.createElement('div');
+    div.className='message '+(m.from===username?'sent':'received');
+    div.textContent = m.text;
+    chatMessages.appendChild(div);
+  });
+  chatMessages.scrollTop=chatMessages.scrollHeight;
+}
+
+function ajouterMaillot(){
+  const nom = prompt("Nom du maillot :");
+  const prix = prompt("Prix du maillot (FCFA) :");
+  const photo = prompt("URL de la photo :");
+  if(nom && prix && photo){
+    currentUser.maillots.push({nom, prix, photo});
+    currentUser.expenses += parseInt(prix);
+    saveUsers();
+    renderMaillots();
+    updateExpenses();
+    renderUsers();
+  }
+}
+function supprimerMaillot(index){
+  const prix = parseInt(currentUser.maillots[index].prix);
+  currentUser.expenses -= prix;
+  currentUser.maillots.splice(index,1);
+  saveUsers();
+  renderMaillots();
+  updateExpenses();
+  renderUsers();
+}
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Mon Compte - KANFOOT KITS</title>
+<style>
+body {
+    background:#e6f0ff;
+    font-family: Arial, sans-serif;
+    margin:0;
+    padding:0;
+}
+header {
+    text-align:center;
+    padding:15px;
+    background:#007BFF;
+    color:white;
+}
+.container {
+    max-width:1000px;
+    margin:20px auto;
+    background:white;
+    border-radius:10px;
+    padding:20px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.2);
+}
+/* Profil */
+.profile {
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+.profile-photo {
+    width:150px;
+    height:150px;
+    border-radius:50%;
+    object-fit:cover;
+    border:3px solid #007BFF;
+    cursor:pointer;
+    transition: transform 0.3s;
+}
+.profile-photo:hover {
+    transform:scale(1.2);
+}
+.profile-info h2 {
+    margin:0;
+    font-size:24px;
+    color:#007BFF;
+}
+.expenses {
+    font-size:20px;
+    font-weight:bold;
+    margin-top:10px;
+    color:#007BFF;
+}
+/* Maillots */
+.maillots-container {
+    margin-top:20px;
+}
+.maillot {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:15px;
+}
+.maillot img {
+    width:130px;
+    height:130px;
+    object-fit:cover;
+    border:1px solid #ccc;
+    cursor:pointer;
+    transition: transform 0.3s;
+}
+.maillot img:hover {
+    transform:scale(1.2);
+}
+button {
+    padding:10px 20px;
+    border:none;
+    border-radius:25px;
+    cursor:pointer;
+    font-weight:bold;
+    font-size:14px;
+    transition: all 0.3s;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.15);
+}
+/* Ajouter un maillot */
+.maillots-container > button {
+    background: #3f28a7;
+    color:white;
+}
+.maillots-container > button:hover {
+    background: #0d0858;
+    transform: translateY(-2px);
+}
+/* Supprimer */
+.maillot button {
+    background:#dc5c35;
+    color:white;
+}
+.maillot button:hover {
+    background:#75000c;
+    transform: translateY(-2px);
+}
+/* Utilisateurs */
+.user-list {
+    margin-top:30px;
+}
+.user {
+    border-bottom:1px solid #ccc;
+    padding:8px 10px;
+    cursor:pointer;
+    transition: all 0.3s;
+    font-weight:bold;
+    border-radius:8px;
+}
+.user:hover {
+    color:#007BFF;
+    background:#d9e8ff;
+}
+/* Chat */
+.chat-container {
+    display:none;
+    flex-direction:column;
+    border:1px solid #ccc;
+    border-radius:10px;
+    margin-top:15px;
+    height:400px;
+}
+.chat-header {
+    background:#007BFF;
+    color:white;
+    padding:10px;
+    border-radius:10px 10px 0 0;
+    font-weight:bold;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+.chat-messages {
+    flex:1;
+    padding:10px;
+    overflow-y:auto;
+    background:#f9f9f9;
+}
+.message {
+    padding:8px 12px;
+    border-radius:20px;
+    margin-bottom:8px;
+    max-width:70%;
+}
+.message.sent {
+    background:#007BFF;
+    color:white;
+    align-self:flex-end;
+}
+.message.received {
+    background:#ccc;
+    color:black;
+    align-self:flex-start;
+}
+.chat-input {
+    display:flex;
+    padding:10px;
+    border-top:1px solid #ccc;
+}
+.chat-input input {
+    flex:1;
+    padding:8px;
+    border-radius:20px;
+    border:1px solid #ccc;
+    margin-right:10px;
+}
+.chat-input button {
+    padding:8px 15px;
+    border-radius:20px;
+    border:none;
+    background:#007BFF;
+    color:white;
+    cursor:pointer;
+}
+.chat-input button:hover {
+    background:#0056b3;
+}
+.notif {
+    background:#df2929;
+    color:white;
+    border-radius:50%;
+    padding:3px 7px;
+    font-size:12px;
+    margin-left:5px;
+}
+.user.active-hover:hover {
+    background: #023064; /* couleur spéciale pour l'utilisateur en chat */
+    color: #007BFF;
+}
+
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Mon Profil</h1>
+</header>
+
+<div class="container">
+  <div class="profile">
+    <input type="file" id="photo-input" style="display:none;" accept="image/*">
+    <img src="images/default_profile.jpg" id="profile-photo" class="profile-photo" onclick="document.getElementById('photo-input').click()">
+    <div class="profile-info">
+      <h2 id="username-display"></h2>
+      <div class="expenses" id="expenses-display">Dépenses nettes : 0 FCFA</div>
+    </div>
+  </div>
+  <div class="profile">
+  ...
+</div>
+
+<!-- Inputs cachés -->
+<input type="file" id="profile-input" style="display:none;" accept="image/*">
+<input type="file" id="maillot-input" style="display:none;" accept="image/*">
+
+
+  <div class="maillots-container">
+    <h3><u>Mes ventes</u></h3>
+    <div id="maillots-list"></div>
+    <button onclick="ajouterMaillot()">Ajouter un maillot</button>
+  </div>
+
+
+  <div class="user-list" id="user-list">
+    <h3><u>Autres utilisateurs</u></h3>
+  </div>
+
+  <div class="chat-container" id="chat-container">
+    <div class="chat-header" id="chat-header"></div>
+    <div class="chat-messages" id="chat-messages"></div>
+    <div class="chat-input">
+      <input type="text" id="chat-text" placeholder="Écrivez un message...">
+      <button onclick="sendMessage()">Envoyer</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// Authentification
+if(localStorage.getItem('authenticated') !== 'true'){
+  window.location.href='login.html';
+}
+let username = localStorage.getItem('username') || prompt("Entrez votre nom d'utilisateur :");
+localStorage.setItem('username', username);
+
+let users = JSON.parse(localStorage.getItem('users')) || [];
+if(!users.find(u=>u.username===username)){
+  users.push({username:username, photo:'images/default_profile.jpg', expenses:0, maillots:[], messages:{}});
+}
+let currentUser = users.find(u=>u.username===username);
+localStorage.setItem('users', JSON.stringify(users));
+
+document.getElementById('username-display').textContent = username;
+document.getElementById('profile-photo').src = currentUser.photo;
+document.getElementById('expenses-display').textContent = "Dépenses nettes : " + currentUser.expenses + " FCFA";
+
+// Changer photo depuis appareil
+document.getElementById('photo-input').addEventListener('change', function(){
+  const file = this.files[0];
+  if(file){
+    const reader = new FileReader();
+    reader.onload = function(e){
+      currentUser.photo = e.target.result;
+      document.getElementById('profile-photo').src = e.target.result;
+      saveUsers();
+    }
+    reader.readAsDataURL(file);
+  }
+});
+
+// MAILLLOTS
+function renderMaillots(){
+  const list = document.getElementById('maillots-list');
+  list.innerHTML='';
+  currentUser.maillots.forEach((m,i)=>{
+    const div=document.createElement('div');
+    div.className='maillot';
+    div.innerHTML = `<img src="${m.photo}" title="${m.nom}">
+                     <span>${m.nom} - ${m.prix} FCFA</span>
+                     <button onclick="supprimerMaillot(${i})">Supprimer</button>`;
+    list.appendChild(div);
+  });
+}
+function ajouterMaillot(){
+  const nom = prompt("Nom du maillot :");
+  const prix = prompt("Prix du maillot (FCFA) :");
+  if(!nom || !prix) return;
+
+  // Ouvrir le sélecteur de fichier
+  const input = document.getElementById('maillot-input');
+  input.click();
+
+  input.onchange = function(){
+    const file = input.files[0];
+    if(file){
+      const reader = new FileReader();
+      reader.onload = function(e){
+        currentUser.maillots.push({nom, prix, photo: e.target.result});
+        currentUser.expenses += parseInt(prix);
+        saveUsers();
+        renderMaillots();
+        updateExpenses();
+        renderUsers();
+      }
+      reader.readAsDataURL(file);
+    }
+  }
+
+}
+function supprimerMaillot(index){
+  const prix = parseInt(currentUser.maillots[index].prix);
+  currentUser.expenses -= prix;
+  currentUser.maillots.splice(index,1);
+  saveUsers();
+  renderMaillots();
+  updateExpenses();
+  renderUsers();
+}
+function updateExpenses(){
+  document.getElementById('expenses-display').textContent = "Dépenses nettes : " + currentUser.expenses + " FCFA";
+}
+
+// UTILISATEURS
+const userListEl = document.getElementById('user-list');
+function renderUsers(){
+  userListEl.innerHTML='<h3>Autres utilisateurs</h3>';
+  users.forEach(u=>{
+    if(u.username!==username){
+      const div=document.createElement('div');
+      div.className='user';
+      div.textContent = u.username;
+      if(u.messages && u.messages[username] && u.messages[username].length>0){
+        const notif = document.createElement('span');
+        notif.className='notif';
+        notif.textContent = u.messages[username].length;
+        div.appendChild(notif);
+      }
+      div.addEventListener('click',()=>openChat(u.username));
+      userListEl.appendChild(div);
+    }
+  });
+}
+
+// CHAT
+const chatContainer = document.getElementById('chat-container');
+const chatHeader = document.getElementById('chat-header');
+const chatMessages = document.getElementById('chat-messages');
+let currentChatUser = null;
+
+function openChat(otherUser){
+  currentChatUser = otherUser;
+  chatContainer.style.display='flex';
+  chatHeader.innerHTML = `<span onclick="viewProfile('${otherUser}')" style="cursor:pointer; text-decoration:underline;">${otherUser}</span>`;
+  if(!currentUser.messages[otherUser]) currentUser.messages[otherUser]=[];
+  renderMessages();
+}
+
+function sendMessage(){
+  const text = document.getElementById('chat-text').value.trim();
+  if(!text) return;
+  currentUser.messages[currentChatUser].push({from:username,text});
+  const other = users.find(u=>u.username===currentChatUser);
+  if(!other.messages[username]) other.messages[username]=[];
+  other.messages[username].push({from:username,text});
+  document.getElementById('chat-text').value='';
+  renderMessages();
+  saveUsers();
+}
+function renderUsers() {
+  userListEl.innerHTML = '<h3>Autres utilisateurs</h3>';
+  
+  users.forEach(u => {
+    if(u.username !== username) {
+      const div = document.createElement('div');
+      div.className = 'user';
+      div.textContent = u.username;
+
+      // Notif
+      if(u.messages && u.messages[username] && u.messages[username].length > 0){
+        const notif = document.createElement('span');
+        notif.className = 'notif';
+        notif.textContent = u.messages[username].length;
+        div.appendChild(notif);
+      }
+
+      // Hover spécial si c’est le chat en cours
+      div.addEventListener('mouseenter', () => {
+        if(u.username === currentChatUser) {
+          div.style.backgroundColor = '#d0e7ff'; // couleur hover active
+        }
+      });
+      div.addEventListener('mouseleave', () => {
+        div.style.backgroundColor = 'transparent';
+      });
+
+      div.addEventListener('click', () => openChat(u.username));
+      userListEl.appendChild(div);
+    }
+  });
+}
+function renderUsers() {
+  userListEl.innerHTML = '<h3>Autres utilisateurs</h3>';
+  
+  users.forEach(u => {
+    if(u.username !== username) {
+      const div = document.createElement('div');
+      div.className = 'user';
+      div.textContent = u.username;
+
+      // Notif
+      if(u.messages && u.messages[username] && u.messages[username].length > 0){
+        const notif = document.createElement('span');
+        notif.className = 'notif';
+        notif.textContent = u.messages[username].length;
+        div.appendChild(notif);
+      }
+
+      // Hover spécial si c’est le chat en cours
+      div.addEventListener('mouseenter', () => {
+        if(u.username === currentChatUser) {
+          div.style.backgroundColor = '#d0e7ff'; // couleur hover active
+        }
+      });
+      div.addEventListener('mouseleave', () => {
+        div.style.backgroundColor = 'transparent';
+      });
+
+      div.addEventListener('click', () => openChat(u.username));
+      userListEl.appendChild(div);
+    }
+  });
+}
+
+
+// Voir profil autre utilisateur
+function viewProfile(otherUser){
+  const u = users.find(x=>x.username===otherUser);
+  if(u){
+    alert(`Profil de ${otherUser}\nDépenses nettes: ${u.expenses} FCFA\nMaillots: ${u.maillots.map(m=>m.nom).join(', ')}`);
+  }
+}
+
+function saveUsers(){
+  const index = users.findIndex(u=>u.username===username);
+  if(index>=0) users[index]=currentUser;
+  localStorage.setItem('users', JSON.stringify(users));
+}
+
+renderMaillots();
+renderUsers();
+</script>
+</body>
+</html>

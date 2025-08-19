@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Votre Panier - KANFOOT KITS</title>
+    <style>
+        /* ====== GLOBAL ====== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background-color: #f4f9ff;
+            color: #111;
+            line-height: 1.6;
+            padding: 10px;
+        }
+
+        header {
+            background: linear-gradient(to right, #0057b7, #003f88);
+            color: white;
+            padding: 25px 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 10px;
+            font-weight: bold;
+            padding: 6px 12px;
+            border: 2px solid white;
+            border-radius: 5px;
+            transition: background 0.3s ease;
+        }
+
+        nav a:hover {
+            background-color: white;
+            color: #003f88;
+        }
+
+        main {
+            max-width: 900px;
+            margin: auto;
+            text-align: center;
+        }
+
+        #contenu-panier {
+            margin-bottom: 20px;
+        }
+
+        .produit {
+            background-color: white;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .produit h3 {
+            color: #003f88;
+            margin-bottom: 5px;
+        }
+
+        .produit p {
+            font-size: 1rem;
+        }
+
+        button {
+            background-color: #0057b7;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s ease, transform 0.2s;
+        }
+
+        button:hover {
+            background-color: #003f88;
+            transform: translateY(-2px);
+        }
+
+        footer {
+            background-color: #003f88;
+            color: white;
+            text-align: center;
+            padding: 15px 0;
+            margin-top: 30px;
+        }
+
+        /* ====== RESPONSIVE ====== */
+        @media screen and (max-width: 768px) {
+            nav a {
+                display: block;
+                margin: 8px 0;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            .produit h3, .produit p, button {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<script>
+  // Vérification d'authentification
+  if (localStorage.getItem("authenticated") !== "true") {
+    window.location.href = "login.html";
+  }
+</script>
+
+<header>
+    <h1>Votre Panier</h1>
+    <nav>
+        <a href="index.html">ACCUEIL</a>
+        <a href="maillot.html">NOS MAILLOTS</a>
+        <a href="contact.html">CONTACTEZ-NOUS</a>
+    </nav>
+</header>
+
+<main>
+    <div id="contenu-panier"></div>
+    <button id="vider-btn" onclick="viderPanier()">Vider le panier</button>
+</main>
+
+<footer>
+    <p>&copy; 2025 - KANFOOT KITS</p>
+</footer>
+
+<script>
+const panier = JSON.parse(localStorage.getItem("panier")) || [];
+const contenuPanier = document.getElementById("contenu-panier");
+const boutonVider = document.getElementById("vider-btn");
+
+if (panier.length === 0) {
+    contenuPanier.innerHTML = "<p>Votre panier est vide.</p>";
+    boutonVider.style.display = "none";
+} else {
+    let total = 0;
+    panier.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "produit";
+        div.innerHTML = `<h3>${item.nom}</h3><p>Prix : ${item.prix} FCFA</p>`;
+        contenuPanier.appendChild(div);
+        total += item.prix;
+    });
+
+    const totalDiv = document.createElement("div");
+    totalDiv.className = "produit";
+    totalDiv.innerHTML = `<h3>Total : ${total} FCFA</h3>`;
+    contenuPanier.appendChild(totalDiv);
+}
+
+function viderPanier() {
+    localStorage.removeItem("panier");
+    location.reload();
+}
+</script>
+</body>
+</html>

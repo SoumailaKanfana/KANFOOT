@@ -1,0 +1,221 @@
+/* ========================= GLOBAL ========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background-color: #f4f9ff; /* blanc très léger */
+  color: #111;
+  line-height: 1.6;
+  margin: 10px;
+}
+
+/* ========================= HEADER ========================= */
+header {
+  background: linear-gradient(to right, #0057b7, #003f88);
+  color: white;
+  padding: 30px 20px;
+  text-align: center;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+}
+
+nav {
+  margin-top: 15px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 15px;
+  font-weight: bold;
+  padding: 8px 14px;
+  border: 2px solid white;
+  border-radius: 5px;
+  transition: background 0.3s ease;
+}
+
+nav a:hover {
+  background-color: white;
+  color: #003f88;
+}
+
+/* ========================= MAIN ========================= */
+main {
+  padding: 40px 20px;
+  text-align: center;
+}
+
+/* Titres principaux */
+main h2, main h1 {
+  font-size: 2rem;
+  margin-bottom: 25px;
+  color: #003f88;
+}
+
+/* ========================= MAILLLOTS ========================= */
+.grilles-maillots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 30px;
+  margin-top: 30px;
+  padding: 0 10px;
+}
+
+.MAILLOTS {
+  background-color: white;
+  border-radius: 15px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+  padding: 15px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.MAILLOTS:hover {
+  transform: scale(1.03);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+}
+
+.MAILLOTS img {
+  width: 100%;
+  max-width: 150px;
+  height: auto;
+  margin-bottom: 10px;
+  border-radius: 8px;
+}
+
+.MAILLOTS h3 {
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+  color: #003f88;
+}
+
+.MAILLOTS p {
+  font-size: 0.95rem;
+  margin-bottom: 12px;
+}
+
+.MAILLOTS button {
+  background-color: #0057b7;
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s ease, transform 0.2s;
+}
+
+.MAILLOTS button:hover {
+  background-color: #003f88;
+  transform: translateY(-2px);
+}
+
+/* ========================= BOUTONS ========================= */
+button {
+  background-color: #0057b7;
+  color: white;
+  border: none;
+  padding: 4px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s ease, transform 0.2s;
+  margin: 10px;
+}
+
+button:hover {
+  background-color: #003f88;
+  transform: translateY(-2px);
+}
+
+/* ========================= PANIER ========================= */
+#contenu-panier {
+  max-width: 900px;
+  margin: auto;
+  text-align: left;
+  padding: 20px;
+}
+
+#contenu-panier table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+#contenu-panier th, #contenu-panier td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #ccc;
+}
+
+#vider-btn {
+  margin-top: 20px;
+  background-color: #d90429;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s ease;
+}
+
+#vider-btn:hover {
+  background-color: #a10120;
+}
+
+/* ========================= FOOTER ========================= */
+footer {
+  background-color: #003f88;
+  color: white;
+  text-align: center;
+  padding: 15px 0;
+  margin-top: 40px;
+}
+
+/* ========================= RESPONSIVE ========================= */
+@media screen and (max-width: 768px) {
+  nav a {
+    display: block;
+    margin: 10px 0;
+  }
+
+  .grilles-maillots {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 20px;
+  }
+
+  header h1 {
+    font-size: 2rem;
+  }
+
+  main h2 {
+    font-size: 1.8rem;
+  }
+
+  .MAILLOTS img {
+    max-width: 120px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .grilles-maillots {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 15px;
+  }
+
+  .MAILLOTS img {
+    max-width: 100px;
+  }
+
+  main h2 {
+    font-size: 1.5rem;
+  }
+}
